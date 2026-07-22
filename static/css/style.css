@@ -1,0 +1,307 @@
+:root {
+  --paper:      #F1EDE3;
+  --paper-raised: #FBF9F3;
+  --ink:        #2B2A26;
+  --ink-soft:   #5B584F;
+  --forest:     #35473C;
+  --forest-deep:#233128;
+  --brass:      #9C7A3C;
+  --rule:       #D9D2C0;
+  --error:      #9C3B34;
+  --success:    #3A5B44;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a { color: var(--forest); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  background: var(--forest-deep);
+  color: var(--paper-raised);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--paper-raised);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.02em;
+}
+.brand-mark { color: var(--brass); }
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.site-header nav a {
+  color: var(--paper-raised);
+  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+.site-header nav a:hover { opacity: 1; text-decoration: underline; }
+.btn-nav {
+  background: var(--brass);
+  color: var(--forest-deep) !important;
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+.btn-nav:hover { text-decoration: none !important; filter: brightness(1.08); }
+
+/* ---------- flash messages ---------- */
+.flash-wrap { padding-top: 20px; }
+.flash {
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+.flash-success { background: #E4ECE4; color: var(--success); border: 1px solid #B9CCB9; }
+.flash-error { background: #F3DEDC; color: var(--error); border: 1px solid #E0B4B0; }
+
+/* ---------- shared page chrome ---------- */
+main { padding: 48px 0 80px; min-height: 60vh; }
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.page-lede {
+  color: var(--ink-soft);
+  margin: 0 0 32px;
+  max-width: 60ch;
+}
+
+.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 28px 0;
+  position: relative;
+}
+.rule::after {
+  content: "✦";
+  position: absolute;
+  top: -0.65em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding: 0 10px;
+  color: var(--brass);
+  font-size: 0.8rem;
+}
+
+/* ---------- form ---------- */
+.form-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 36px;
+}
+.field { margin-bottom: 22px; }
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--forest-deep);
+}
+.field .hint { font-size: 0.82rem; color: var(--ink-soft); margin-top: 4px; }
+.field input, .field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+.field input:invalid.touched, .field textarea:invalid.touched { border-color: var(--error); }
+.field-row { display: flex; gap: 18px; }
+.field-row .field { flex: 1; }
+textarea { resize: vertical; min-height: 160px; }
+
+.error-list {
+  background: #F3DEDC;
+  border: 1px solid #E0B4B0;
+  color: var(--error);
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+}
+.error-list ul { margin: 6px 0 0; padding-left: 20px; }
+.field-error { color: var(--error); font-size: 0.85rem; margin-top: 4px; display: none; }
+.field-error.show { display: block; }
+
+.btn-primary {
+  background: var(--forest);
+  color: #fff;
+  border: none;
+  padding: 13px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.btn-primary:hover { background: var(--forest-deep); }
+
+/* ---------- listing ---------- */
+.obit-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s;
+}
+.obit-card:hover { border-color: var(--brass); }
+.obit-card .obit-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--forest-deep);
+  margin: 0 0 4px;
+}
+.obit-card .obit-dates {
+  font-size: 0.85rem;
+  color: var(--brass);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+.obit-card .obit-excerpt { color: var(--ink-soft); margin: 0; }
+.obit-card .obit-meta { font-size: 0.8rem; color: var(--ink-soft); margin-top: 10px; }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+.pagination a, .pagination span {
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.pagination a:hover { border-color: var(--brass); }
+.pagination .current { background: var(--forest); color: #fff; border-color: var(--forest); }
+.pagination .disabled { color: var(--rule); pointer-events: none; }
+
+/* ---------- detail page ---------- */
+.obit-hero { text-align: center; margin-bottom: 8px; }
+.obit-hero .obit-name {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+  color: var(--forest-deep);
+}
+.obit-hero .obit-dates {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--brass);
+}
+.obit-body {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 36px;
+  margin-top: 28px;
+  white-space: pre-wrap;
+}
+.obit-byline {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+.share-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.share-btn:hover { border-color: var(--brass); }
+
+.back-link { display: inline-block; margin-bottom: 20px; font-size: 0.9rem; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  background: var(--forest-deep);
+  color: var(--paper-raised);
+  opacity: 0.85;
+}
+.site-footer .wrap { padding: 22px 24px; font-size: 0.85rem; }
+
+@media (max-width: 640px) {
+  .field-row { flex-direction: column; gap: 0; }
+  .form-card, .obit-body { padding: 22px; }
+  .obit-hero .obit-name { font-size: 1.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

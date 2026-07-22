@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Submit an Obituary — In Memory{% endblock %}
+{% block meta_description %}Submit an obituary to share the life and memory of a loved one.{% endblock %}
+{% block content %}
+<div class="wrap">
+  <a class="back-link" href="{{ url_for('view_obituaries') }}">&larr; All obituaries</a>
+  <h1 class="page-title">Submit an Obituary</h1>
+  <p class="page-lede">Share a few details and the life story of your loved one. Fields marked with an asterisk are required.</p>
+
+  {% if errors %}
+  <div class="error-list" role="alert">
+    <strong>Please fix the following:</strong>
+    <ul>
+      {% for err in errors %}<li>{{ err }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <div class="form-card">
+    <form id="obituary-form" method="POST" action="{{ url_for('submit_obituary') }}" novalidate>
+      <div class="field">
+        <label for="name">Full name *</label>
+        <input type="text" id="name" name="name" maxlength="100" required
+               value="{{ form_data.get('name', '') }}">
+        <div class="field-error" data-error-for="name">Please enter the full name (max 100 characters).</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="date_of_birth">Date of birth *</label>
+          <input type="date" id="date_of_birth" name="date_of_birth" required
+                 value="{{ form_data.get('date_of_birth', '') }}">
+          <div class="field-error" data-error-for="date_of_birth">Please enter a valid date of birth.</div>
+        </div>
+        <div class="field">
+          <label for="date_of_death">Date of death *</label>
+          <input type="date" id="date_of_death" name="date_of_death" required
+                 value="{{ form_data.get('date_of_death', '') }}">
+          <div class="field-error" data-error-for="date_of_death">Please enter a valid date of death.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="author">Submitted by (author) *</label>
+        <input type="text" id="author" name="author" maxlength="100" required
+               value="{{ form_data.get('author', '') }}">
+        <div class="field-error" data-error-for="author">Please enter your name (max 100 characters).</div>
+      </div>
+
+      <div class="field">
+        <label for="content">Obituary content *</label>
+        <textarea id="content" name="content" required>{{ form_data.get('content', '') }}</textarea>
+        <p class="hint">Share their story — family, career, passions, and the memories you'd like others to hold onto.</p>
+        <div class="field-error" data-error-for="content">Please write the obituary content.</div>
+      </div>
+
+      <button type="submit" class="btn-primary">Submit obituary</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block structured_data %}{% endblock %}
+
+{% block og_tags %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="Submit an Obituary — In Memory">
+<meta property="og:description" content="Share the life and memory of a loved one.">
+<meta property="og:url" content="{{ request.url }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/validate.js') }}" defer></script>
+{% endblock %}

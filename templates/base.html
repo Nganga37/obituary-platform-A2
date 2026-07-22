@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}In Memory{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}A quiet place to submit, read, and share obituaries.{% endblock %}">
+{% block meta_keywords %}<meta name="keywords" content="obituary, obituaries, in memory, memorial, tribute">{% endblock %}
+<link rel="canonical" href="{% block canonical %}{{ request.url }}{% endblock %}">
+
+{% block og_tags %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="In Memory">
+<meta property="og:description" content="A quiet place to submit, read, and share obituaries.">
+<meta property="og:url" content="{{ request.url }}">
+<meta name="twitter:card" content="summary">
+{% endblock %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block structured_data %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('view_obituaries') }}">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>In&nbsp;Memory</span>
+    </a>
+    <nav>
+      <a href="{{ url_for('view_obituaries') }}">Obituaries</a>
+      <a href="{{ url_for('obituary_form') }}" class="btn-nav">Submit an obituary</a>
+    </nav>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="wrap flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>In Memory — a place to remember.</p>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

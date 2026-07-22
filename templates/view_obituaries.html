@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Obituaries — In Memory{% endblock %}
+{% block meta_description %}Browse recently submitted obituaries and share in remembering those who have passed.{% endblock %}
+{% block content %}
+<div class="wrap">
+  <h1 class="page-title">Obituaries</h1>
+  <p class="page-lede">A place to remember those who have passed, and to share their stories with family and friends.</p>
+
+  {% if pagination.items %}
+    {% for o in pagination.items %}
+    <a class="obit-card" href="{{ url_for('obituary_detail', slug=o.slug) }}">
+      <p class="obit-name">{{ o.name }}</p>
+      <p class="obit-dates">
+        {{ o.date_of_birth.strftime('%Y') if o.date_of_birth else '—' }}
+        &ndash;
+        {{ o.date_of_death.strftime('%Y') if o.date_of_death else '—' }}
+      </p>
+      <p class="obit-excerpt">{{ o.excerpt() }}</p>
+      <p class="obit-meta">Submitted by {{ o.author }} &middot; {{ o.submission_date | longdate if o.submission_date else '' }}</p>
+    </a>
+    {% endfor %}
+
+    <nav class="pagination" aria-label="Obituary list pages">
+      {% if pagination.has_prev %}
+        <a href="{{ url_for('view_obituaries', page=pagination.prev_num) }}">&larr; Newer</a>
+      {% else %}
+        <span class="disabled">&larr; Newer</span>
+      {% endif %}
+      <span class="current">Page {{ pagination.page }} of {{ pagination.pages or 1 }}</span>
+      {% if pagination.has_next %}
+        <a href="{{ url_for('view_obituaries', page=pagination.next_num) }}">Older &rarr;</a>
+      {% else %}
+        <span class="disabled">Older &rarr;</span>
+      {% endif %}
+    </nav>
+  {% else %}
+    <div class="empty-state">
+      <p>No obituaries have been submitted yet.</p>
+      <p><a href="{{ url_for('obituary_form') }}">Submit the first one</a></p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

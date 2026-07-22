@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ obituary.name }} ({{ obituary.date_of_birth.strftime('%Y') if obituary.date_of_birth else '?' }}–{{ obituary.date_of_death.strftime('%Y') if obituary.date_of_death else '?' }}) — In Memory{% endblock %}
+{% block meta_description %}{{ obituary.excerpt(160) }}{% endblock %}
+{% block canonical %}{{ url_for('obituary_detail', slug=obituary.slug, _external=True) }}{% endblock %}
+
+{% block og_tags %}
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ obituary.name }} — In Memory">
+<meta property="og:description" content="{{ obituary.excerpt(160) }}">
+<meta property="og:url" content="{{ url_for('obituary_detail', slug=obituary.slug, _external=True) }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ obituary.name }} — In Memory">
+<meta name="twitter:description" content="{{ obituary.excerpt(160) }}">
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ obituary.name | tojson }},
+  "birthDate": {{ (obituary.date_of_birth.isoformat() if obituary.date_of_birth else None) | tojson }},
+  "deathDate": {{ (obituary.date_of_death.isoformat() if obituary.date_of_death else None) | tojson }},
+  "description": {{ obituary.excerpt(300) | tojson }},
+  "url": {{ url_for('obituary_detail', slug=obituary.slug, _external=True) | tojson }}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <a class="back-link" href="{{ url_for('view_obituaries') }}">&larr; All obituaries</a>
+
+  <div class="obit-hero">
+    <h1 class="obit-name">{{ obituary.name }}</h1>
+    <p class="obit-dates">
+      {{ obituary.date_of_birth | longdate if obituary.date_of_birth else 'Unknown' }}
+      &nbsp;&ndash;&nbsp;
+      {{ obituary.date_of_death | longdate if obituary.date_of_death else 'Unknown' }}
+      {% if obituary.age_at_death() is not none %}
+        <span>&middot; aged {{ obituary.age_at_death() }}</span>
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="obit-body">{{ obituary.content }}</div>
+  <p class="obit-byline">Shared by {{ obituary.author }} on {{ obituary.submission_date | longdate if obituary.submission_date else '' }}</p>
+
+  <div class="share-row">
+    <a class="share-btn" target="_blank" rel="noopener"
+       href="https://www.facebook.com/sharer/sharer.php?u={{ url_for('obituary_detail', slug=obituary.slug, _external=True) | urlencode }}">
+      Share on Facebook
+    </a>
+    <a class="share-btn" target="_blank" rel="noopener"
+       href="https://twitter.com/intent/tweet?url={{ url_for('obituary_detail', slug=obituary.slug, _external=True) | urlencode }}&text={{ ('In memory of ' + obituary.name) | urlencode }}">
+      Share on X
+    </a>
+    <a class="share-btn" target="_blank" rel="noopener"
+       href="https://api.whatsapp.com/send?text={{ (('In memory of ' + obituary.name + ': ') + url_for('obituary_detail', slug=obituary.slug, _external=True)) | urlencode }}">
+      Share on WhatsApp
+    </a>
+    <a class="share-btn" href="mailto:?subject={{ ('In memory of ' + obituary.name) | urlencode }}&body={{ url_for('obituary_detail', slug=obituary.slug, _external=True) | urlencode }}">
+      Share by email
+    </a>
+  </div>
+</div>
+{% endblock %}
